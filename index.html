@@ -1,0 +1,151 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>فاحص فاتورة ZATCA مجاناً | افحص XML الفاتورة الإلكترونية المرحلة الثانية</title>
+<meta name="description" content="ألصق XML الفاتورة الإلكترونية وشوف الأخطاء وحلها بالعربي: الرقم الضريبي، QR، البصمة، ضريبة القيمة المضافة، ICV و PIH. مجاني، والفحص داخل متصفحك.">
+<link rel="canonical" href="https://mohamed-haroun.github.io/zatca-invoice-checker/">
+<meta name="robots" content="index,follow,max-snippet:-1">
+<meta property="og:type" content="website"><meta property="og:locale" content="ar_SA">
+<meta property="og:title" content="فاحص فاتورة ZATCA مجاناً | افحص XML الفاتورة الإلكترونية المرحلة الثانية"><meta property="og:description" content="ألصق XML الفاتورة الإلكترونية وشوف الأخطاء وحلها بالعربي: الرقم الضريبي، QR، البصمة، ضريبة القيمة المضافة، ICV و PIH. مجاني، والفحص داخل متصفحك."><meta property="og:url" content="https://mohamed-haroun.github.io/zatca-invoice-checker/">
+<meta name="theme-color" content="#14202b">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='12' fill='%230b6b4f'/%3E%3Cpath d='M18 33l10 10 18-22' stroke='%23fff' stroke-width='7' fill='none' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E">
+<style>
+:root{--ink:#14202b;--mut:#51606d;--line:#dbe3ea;--bg:#f6f8fa;--brand:#0b6b4f;--brand2:#084c38;--bad:#b42318;--badbg:#fef3f2;--ok:#067647;--okbg:#ecfdf3;--warn:#a15c07;--warnbg:#fffaeb;--info:#175cd3;--infobg:#eff8ff}
+*{box-sizing:border-box}html{-webkit-text-size-adjust:100%}
+html,body{overflow-x:hidden}pre,code,.code,dd,dt,td,p,li{overflow-wrap:anywhere}
+body{margin:0;font:17px/1.75 "Segoe UI",Tahoma,"Noto Naskh Arabic","Noto Sans Arabic",Arial,sans-serif;color:var(--ink);background:#fff}
+a{color:var(--brand)}
+.wrap{max-width:920px;margin:0 auto;padding:0 18px}
+header.top{background:var(--ink);color:#fff}header.top .wrap{display:flex;align-items:center;justify-content:space-between;gap:12px;padding-top:12px;padding-bottom:12px}
+header.top a{color:#fff;text-decoration:none;font-weight:700}header.top nav a{font-weight:400;opacity:.9;margin-inline-start:16px;font-size:15px}
+.hero{background:linear-gradient(180deg,#eef6f2,#fff);padding:34px 0 10px}
+h1{font-size:30px;line-height:1.35;margin:0 0 10px}h2{font-size:23px;margin:34px 0 10px;line-height:1.4}h3{font-size:18px;margin:20px 0 6px}
+.lead{color:var(--mut);margin:0 0 14px;font-size:18px}
+.privacy{display:inline-block;background:var(--okbg);color:var(--ok);border:1px solid #abefc6;border-radius:8px;padding:6px 12px;font-size:15px;margin:4px 0 14px}
+.tabs{display:flex;gap:6px;border-bottom:1px solid var(--line);margin-top:8px;flex-wrap:wrap}
+.tab{font:inherit;font-size:16px;border:1px solid var(--line);border-bottom:0;background:var(--bg);padding:9px 16px;border-radius:8px 8px 0 0;cursor:pointer;color:var(--mut)}
+.tab[aria-selected=true]{background:#fff;color:var(--ink);font-weight:700;margin-bottom:-1px;border-bottom:1px solid #fff}
+.panel{border:1px solid var(--line);border-top:0;padding:18px;border-radius:0 0 10px 10px;background:#fff}
+textarea,input,select{font:inherit;font-size:16px;width:100%;border:1px solid #b9c5cf;border-radius:8px;padding:9px 11px;background:#fff;color:var(--ink)}
+textarea{min-height:230px;font-family:ui-monospace,Menlo,Consolas,monospace;font-size:13.5px;direction:ltr;text-align:left;line-height:1.5}
+textarea.drag{border-color:var(--brand);background:#f1faf6}
+label{display:block;font-size:15px;color:var(--mut);margin:10px 0 3px}
+.row{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:12px}
+.btn{font:inherit;font-weight:700;background:var(--brand);color:#fff;border:0;border-radius:8px;padding:11px 22px;cursor:pointer;text-decoration:none;display:inline-block}
+.btn:hover{background:var(--brand2)}.btn.ghost{background:#fff;color:var(--brand);border:1px solid var(--brand);font-weight:600}.btn.sm{padding:7px 14px;font-size:15px}
+.bar{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin-top:12px}
+.hint{color:var(--bad);font-size:15px;margin:6px 0 0;min-height:1.2em}.fname{color:var(--mut);font-size:14px}
+#result{margin:22px 0;outline:0}
+.verdict{border-radius:10px;padding:14px 18px;border:1px solid}.verdict strong{font-size:21px}.verdict p{margin:4px 0 0;font-size:15.5px}
+.verdict.ok{background:var(--okbg);border-color:#abefc6;color:#05603a}.verdict.bad{background:var(--badbg);border-color:#fda29b;color:#912018}
+.summary{display:grid;grid-template-columns:max-content 1fr;gap:3px 16px;background:var(--bg);border-radius:10px;padding:12px 16px;margin:14px 0;font-size:15.5px}
+.summary dt{color:var(--mut)}.summary dd{margin:0;overflow-wrap:anywhere}.mono{font-family:ui-monospace,Menlo,Consolas,monospace;direction:ltr;text-align:left;font-size:13.5px}
+.findings{list-style:none;padding:0;margin:14px 0}.finding{border:1px solid var(--line);border-inline-start:5px solid;border-radius:8px;padding:10px 14px;margin:10px 0;background:#fff}
+.finding.error{border-inline-start-color:var(--bad)}.finding.warning{border-inline-start-color:#dc6803}.finding.info{border-inline-start-color:var(--info)}
+.fh{display:flex;gap:10px;align-items:center;flex-wrap:wrap}.badge{font-size:13px;font-weight:700;border-radius:20px;padding:1px 10px}
+.badge.error{background:var(--badbg);color:var(--bad)}.badge.warning{background:var(--warnbg);color:var(--warn)}.badge.info{background:var(--infobg);color:var(--info)}
+.code{font-family:ui-monospace,Menlo,Consolas,monospace;font-weight:700;direction:ltr;font-size:15px}
+.fm{margin:4px 0 0;color:var(--mut);font-size:14px;text-align:left}.fix{margin:6px 0 0}.detail{margin:4px 0 0;font-size:15px;background:var(--bg);padding:4px 10px;border-radius:6px}.where{margin:4px 0 0;font:12.5px ui-monospace,Menlo,Consolas,monospace;color:#6a7783}
+.qrbox table,.lines table,table.t{width:100%;border-collapse:collapse;font-size:14.5px}.qrbox th,.qrbox td,table.t th,table.t td{border:1px solid var(--line);padding:5px 8px;text-align:right;overflow-wrap:anywhere}.qrbox th,table.t th{background:var(--bg)}
+.cta-inline{background:#f0f7ff;border:1px solid #b2ddff;border-radius:8px;padding:10px 14px;margin:14px 0;font-size:15.5px}
+.lines{overflow-x:auto}.lines td{padding:3px}.lines input,.lines select{padding:6px 8px;font-size:15px;min-width:90px}.lines td:first-child input{min-width:170px}.rm{border:0;background:none;font-size:22px;color:var(--bad);cursor:pointer}
+table.lt{width:100%;border-collapse:collapse}
+.next{background:var(--ink);color:#fff;border-radius:14px;padding:26px 24px;margin:40px 0}.next h2{margin-top:0;color:#fff}.next p{color:#d3dce4}.next .opts{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:14px;margin-top:14px}
+.next .opt{background:#1d2f3d;border-radius:10px;padding:16px}.next .opt h3{margin-top:0;color:#fff}.next .btn{background:#fff;color:var(--ink)}
+pre.ex{background:#0f1720;color:#e6edf3;border-radius:8px;padding:12px 14px;overflow-x:auto;direction:ltr;text-align:left;font-size:13.5px;line-height:1.55;white-space:pre-wrap}
+.ex-bad{border-inline-start:4px solid #f04438}.ex-good{border-inline-start:4px solid #12b76a}
+details{border:1px solid var(--line);border-radius:8px;padding:10px 14px;margin:8px 0}summary{cursor:pointer;font-weight:700}
+.codes{columns:2;column-gap:24px;padding:0;list-style:none}.codes li{break-inside:avoid;margin:5px 0}.codes a{text-decoration:none}.codes code{direction:ltr;unicode-bidi:embed;font-weight:700}
+footer{border-top:1px solid var(--line);margin-top:40px;padding:22px 0 40px;color:var(--mut);font-size:14.5px;background:var(--bg)}
+.en{direction:ltr;text-align:left;color:var(--mut);font-size:15px}
+@media(max-width:600px){h1{font-size:25px}.codes{columns:1}.summary{grid-template-columns:1fr}.summary dt{margin-top:6px}}
+</style>
+<script type="application/ld+json">[{"@context":"https://schema.org","@type":"WebApplication","name":"فاحص فاتورة ZATCA","alternateName":"ZATCA e-invoice XML validator","url":"https://mohamed-haroun.github.io/zatca-invoice-checker/","applicationCategory":"BusinessApplication","operatingSystem":"Any","inLanguage":"ar","isAccessibleForFree":true,"offers":{"@type":"Offer","price":"0","priceCurrency":"SAR"},"description":"فحص مجاني لفاتورة ZATCA الإلكترونية المرحلة الثانية (UBL 2.1 XML) داخل المتصفح."},{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"هل الفاحص يرسل فاتورتي إلى أي خادم؟","acceptedAnswer":{"@type":"Answer","text":"لا. كل الفحص يعمل بجافاسكربت داخل متصفحك. الصفحة لا ترسل ملف الفاتورة ولا محتواه إلى أي مكان، ويمكنك التأكد بفتح أدوات المطور وتبويب Network."}},{"@type":"Question","name":"هل هذا بديل عن بوابة فاتورة (Fatoora)؟","acceptedAnswer":{"@type":"Answer","text":"لا. هو فحص مسبق يلتقط الأخطاء الشائعة قبل الإرسال: الحقول الإلزامية، الرقم الضريبي، التواريخ، حسابات الضريبة والإجماليات، ICV و PIH، بصمة الفاتورة ورمز QR. القبول النهائي تقرره البوابة، والفاحص لا يتحقق من صحة التوقيع الرقمي ولا من الشهادة."}},{"@type":"Question","name":"ما الفرق بين الفاتورة المبسطة والقياسية في الفحص؟","acceptedAnswer":{"@type":"Answer","text":"الفاتورة المبسطة (name يبدأ بـ 02) تُرسل للإبلاغ Reporting خلال 24 ساعة وتحتاج QR وتوقيعاً. الفاتورة القياسية (name يبدأ بـ 01) تُرسل للاعتماد Clearance وتحتاج بيانات العميل كاملة. الفاحص يطبّق قواعد كل نوع."}},{"@type":"Question","name":"كيف يتحقق الفاحص من بصمة الفاتورة؟","acceptedAnswer":{"@type":"Answer","text":"يحذف ext:UBLExtensions و cac:Signature ومرجع QR، ثم يحوّل الباقي إلى الصيغة القياسية C14N 1.1 ويحسب SHA-256 بصيغة base64، ويقارنها بـ DigestValue المخزّنة في التوقيع وبالوسم 6 في QR. جُرّبت الطريقة على عينات الهيئة الرسمية في حزمة SDK وطابقت."}},{"@type":"Question","name":"لماذا يظهر خطأ بصمة بعد أن غيّرت مسافة واحدة في الملف؟","acceptedAnswer":{"@type":"Answer","text":"لأن البصمة تُحسب على النص الدقيق للملف. أي تعديل بعد التوقيع، حتى مسافة أو إعادة تنسيق، يغيّر البصمة. أرسل الملف المخزّن كما وُقّع ولا تعد تنسيقه."}},{"@type":"Question","name":"ماذا لو كانت فاتورتي غير موقعة بعد؟","acceptedAnswer":{"@type":"Answer","text":"يفحص الفاحص كل شيء ما عدا البصمة والتوقيع، ويخبرك بذلك. وقّع الفاتورة ثم افحصها مرة أخرى للتحقق من البصمة و QR."}}]}]</script>
+</head>
+<body>
+<header class="top"><div class="wrap"><a href="https://mohamed-haroun.github.io/zatca-invoice-checker/">فاتورة فلو | فاحص فاتورة ZATCA</a><nav><a href="https://mohamed-haroun.github.io/zatca-invoice-checker/#errors">أشهر الأخطاء</a><a href="https://mohamed-haroun.github.io/zatca-invoice-checker/#faq">أسئلة شائعة</a><a href="https://mohamed-haroun.github.io/zatca-invoice-checker/#next">الحل الجاهز</a></nav></div></header>
+<main>
+<section class="hero"><div class="wrap">
+<h1>فاحص فاتورة ZATCA الإلكترونية، المرحلة الثانية</h1>
+<p class="lead">ألصق ملف XML أو ارفعه. تحصل على الحكم: سليمة، أو الأخطاء بالتفصيل مع الحل لكل خطأ بالعربي.</p>
+<p class="privacy">🔒 الفحص يتم داخل متصفحك. الفاتورة لا تُرسل لأي خادم.</p>
+<p class="en" lang="en">Free ZATCA Phase 2 e-invoice validator (UBL 2.1 XML). Checks structure, BR-KSA rules, VAT arithmetic, ICV/PIH, QR TLV and invoice hash. Runs in your browser.</p>
+<div class="tabs" role="tablist">
+<button class="tab" role="tab" aria-selected="true" aria-controls="p-xml" type="button">ملف XML</button>
+<button class="tab" role="tab" aria-selected="false" aria-controls="p-form" type="button">أدخل بيانات الفاتورة</button>
+<button class="tab" role="tab" aria-selected="false" aria-controls="p-qr" type="button">فحص رمز QR</button>
+</div>
+<div class="panel" id="p-xml">
+<label for="xml-input">ألصق XML الفاتورة هنا، أو اسحب الملف إلى المربع</label>
+<textarea id="xml-input" spellcheck="false" placeholder="&lt;?xml version=&quot;1.0&quot; encoding=&quot;UTF-8&quot;?&gt;&#10;&lt;Invoice xmlns=&quot;urn:oasis:names:specification:ubl:schema:xsd:Invoice-2&quot; ..."></textarea>
+<div class="bar"><button class="btn" id="xml-run" type="button">افحص الفاتورة</button>
+<label class="btn ghost sm" style="margin:0;cursor:pointer">ارفع ملف XML<input id="xml-file" type="file" accept=".xml,text/xml,application/xml" style="display:none"></label>
+<button class="btn ghost sm" id="sample-ok" type="button">جرّب فاتورة سليمة</button><button class="btn ghost sm" id="sample-bad" type="button">جرّب فاتورة بها أخطاء</button><button class="btn ghost sm" id="xml-clear" type="button">مسح</button><span class="fname" id="xml-name"></span></div>
+<p class="hint" id="xml-hint" role="alert"></p>
+<p class="fname">العينتان من عينات هيئة الزكاة الرسمية في حزمة SDK (الثانية معدّلة عمداً لإظهار الأخطاء).</p>
+</div>
+<div class="panel" id="p-form" hidden>
+<div class="row">
+<div><label for="f-type">نوع الفاتورة</label><select id="f-type"><option value="simplified">مبسطة (B2C)</option><option value="standard">قياسية (B2B)</option></select></div>
+<div><label for="f-kind">المستند</label><select id="f-kind"><option value="invoice">فاتورة</option><option value="credit">إشعار دائن</option><option value="debit">إشعار مدين</option></select></div>
+<div><label for="f-id">رقم الفاتورة</label><input id="f-id"></div>
+<div><label for="f-date">تاريخ الإصدار</label><input id="f-date" type="date"></div>
+</div>
+<div class="row" id="note-fields" hidden><div><label for="f-billing">رقم الفاتورة الأصلية</label><input id="f-billing"></div><div><label for="f-reason">سبب الإشعار</label><input id="f-reason"></div></div>
+<h3>البائع</h3><div class="row"><div><label for="f-sname">الاسم</label><input id="f-sname"></div><div><label for="f-svat">الرقم الضريبي (15 رقماً)</label><input id="f-svat" inputmode="numeric" dir="ltr"></div></div>
+<h3>العميل</h3><div class="row"><div><label for="f-bname">الاسم</label><input id="f-bname"></div><div><label for="f-bvat">الرقم الضريبي</label><input id="f-bvat" inputmode="numeric" dir="ltr"></div><div><label for="f-bstreet">الشارع</label><input id="f-bstreet"></div><div><label for="f-bcity">المدينة</label><input id="f-bcity"></div></div>
+<h3>البنود</h3>
+<div class="lines"><table class="lt" id="lines"><thead><tr><th>البند</th><th>الكمية</th><th>السعر</th><th>الضريبة %</th><th>الفئة</th><th>رمز الإعفاء</th><th></th></tr></thead><tbody></tbody></table></div>
+<div class="bar"><button class="btn ghost sm" id="add-line" type="button">+ بند</button></div>
+<div class="row"><div><label for="f-uuid">UUID (اختياري)</label><input id="f-uuid" dir="ltr"></div><div><label for="f-payable">المبلغ المستحق في فاتورتك (اختياري، للمقارنة)</label><input id="f-payable" inputmode="decimal" dir="ltr"></div></div>
+<div class="bar"><button class="btn" id="form-run" type="button">افحص البيانات</button></div>
+<p class="fname">هذا الفحص للبيانات قبل توليد الـ XML. لفحص الملف نفسه استخدم تبويب XML.</p>
+</div>
+<div class="panel" id="p-qr" hidden>
+<label for="qr-input">ألصق نص QR (base64) من الفاتورة، أو من وسم EmbeddedDocumentBinaryObject الخاص بـ QR</label>
+<textarea id="qr-input" style="min-height:110px" spellcheck="false"></textarea>
+<div class="bar"><button class="btn" id="qr-run" type="button">فك وفحص</button></div><p class="hint" id="qr-hint" role="alert"></p>
+</div>
+<div id="result" tabindex="-1" hidden aria-live="polite"></div>
+</div></section>
+
+<div class="wrap">
+<h2>ماذا يفحص هذا الفاحص</h2>
+<table class="t"><tbody>
+<tr><th>البنية</th><td>XML سليم، عنصر Invoice بالنطاق الصحيح، العناصر الإلزامية، TaxScheme، ترتيب الأطراف</td></tr>
+<tr><th>الهوية</th><td>الرقم الضريبي للبائع والعميل (15 رقماً، أوله 3 وآخره 3)، معرّف السجل التجاري، العنوان الوطني، تطابق البائع والعميل</td></tr>
+<tr><th>نوع الفاتورة</th><td>InvoiceTypeCode و name بصيغة NNPNESB، فاتورة مبسطة أو قياسية، إشعار دائن أو مدين وسببه ومرجعه</td></tr>
+<tr><th>الحسابات</th><td>صافي كل بند، ضريبة البند، تفصيل الضريبة لكل فئة، الإجماليات، المبلغ المستحق، الدفعات المقدمة، عملات المبالغ</td></tr>
+<tr><th>التسلسل</th><td>UUID، عداد ICV، بصمة PIH، التاريخ والوقت</td></tr>
+<tr><th>QR والبصمة</th><td>فك TLV وأطوال DER، مطابقة الاسم والرقم الضريبي والتاريخ والإجمالي والضريبة، وحساب بصمة الفاتورة ومقارنتها بالتوقيع و QR</td></tr>
+</tbody></table>
+<h2>ما لا يفحصه</h2>
+<p>الفاحص لا يتحقق من صحة التوقيع الرقمي ولا من شهادة الجهاز CSID، ولا يتصل ببوابة الهيئة. فاتورة تجتاز الفاحص قد تُرفض لسبب في الشهادة أو التوقيع أو لقاعدة لم نغطّيها. لهذا جرّب دائماً على بيئة sandbox قبل الإنتاج.</p>
+
+<h2 id="errors">أشهر أخطاء ZATCA وحلولها</h2>
+<ul class="codes"><li><a href="https://mohamed-haroun.github.io/zatca-invoice-checker/errors/br-ksa-40.html"><code>BR-KSA-40</code> الرقم الضريبي للبائع غير صالح</a></li><li><a href="https://mohamed-haroun.github.io/zatca-invoice-checker/errors/br-ksa-04.html"><code>BR-KSA-04</code> تاريخ الفاتورة في المستقبل</a></li><li><a href="https://mohamed-haroun.github.io/zatca-invoice-checker/errors/br-co-16.html"><code>BR-CO-16</code> المبلغ المستحق لا يساوي الإجمالي</a></li><li><a href="https://mohamed-haroun.github.io/zatca-invoice-checker/errors/br-ksa-17.html"><code>BR-KSA-17</code> سبب الإشعار الدائن أو المدين مفقود</a></li><li><a href="https://mohamed-haroun.github.io/zatca-invoice-checker/errors/br-ksa-56.html"><code>BR-KSA-56</code> مرجع الفاتورة الأصلية مفقود</a></li><li><a href="https://mohamed-haroun.github.io/zatca-invoice-checker/errors/br-ksa-69.html"><code>BR-KSA-69</code> سبب الإعفاء أو النسبة الصفرية مفقود</a></li><li><a href="https://mohamed-haroun.github.io/zatca-invoice-checker/errors/br-ksa-34.html"><code>BR-KSA-34</code> عداد الفاتورة ICV ليس أرقاماً</a></li><li><a href="https://mohamed-haroun.github.io/zatca-invoice-checker/errors/br-ksa-26.html"><code>BR-KSA-26</code> بصمة PIH ليست base64 لبصمة SHA-256</a></li><li><a href="https://mohamed-haroun.github.io/zatca-invoice-checker/errors/br-ksa-06.html"><code>BR-KSA-06</code> رمز نوع المعاملة NNPNESB غير صحيح</a></li><li><a href="https://mohamed-haroun.github.io/zatca-invoice-checker/errors/br-ksa-84.html"><code>BR-KSA-84</code> نسبة الضريبة للبند العادي ليست 15 أو 5</a></li><li><a href="https://mohamed-haroun.github.io/zatca-invoice-checker/errors/br-s-05.html"><code>BR-S-05</code> بند فئة S بنسبة ضريبة صفر</a></li><li><a href="https://mohamed-haroun.github.io/zatca-invoice-checker/errors/qrcode-invalid.html"><code>QRCODE_INVALID</code> رمز QR غير صالح</a></li><li><a href="https://mohamed-haroun.github.io/zatca-invoice-checker/errors/invoicehash-qrcode-invalid.html"><code>INVOICEHASH_QRCODE_INVALID</code> بصمة الفاتورة في QR لا تطابق الـ XML</a></li><li><a href="https://mohamed-haroun.github.io/zatca-invoice-checker/errors/xsd-zatca-invalid.html"><code>XSD_ZATCA_INVALID</code> ملف XML لا يطابق المخطط (XSD_ZATCA_INVALID)</a></li><li><a href="https://mohamed-haroun.github.io/zatca-invoice-checker/errors/br-ksa-03.html"><code>BR-KSA-03</code> معرّف UUID للفاتورة مفقود أو غير صالح</a></li><li><a href="https://mohamed-haroun.github.io/zatca-invoice-checker/errors/br-ksa-33.html"><code>BR-KSA-33</code> عداد الفاتورة ICV مفقود</a></li><li><a href="https://mohamed-haroun.github.io/zatca-invoice-checker/errors/br-custom-validation-01.html"><code>BR-CUSTOM-VALIDATION-01</code> الرقم الضريبي للعميل يساوي رقم البائع</a></li><li><a href="https://mohamed-haroun.github.io/zatca-invoice-checker/errors/br-ksa-15.html"><code>BR-KSA-15</code> تاريخ التوريد مفقود في الفاتورة الضريبية</a></li></ul>
+<p><a href="https://mohamed-haroun.github.io/zatca-invoice-checker/errors/">كل الأخطاء</a></p>
+
+<h2 id="faq">أسئلة شائعة</h2>
+<details><summary>هل الفاحص يرسل فاتورتي إلى أي خادم؟</summary><p>لا. كل الفحص يعمل بجافاسكربت داخل متصفحك. الصفحة لا ترسل ملف الفاتورة ولا محتواه إلى أي مكان، ويمكنك التأكد بفتح أدوات المطور وتبويب Network.</p></details>
+<details><summary>هل هذا بديل عن بوابة فاتورة (Fatoora)؟</summary><p>لا. هو فحص مسبق يلتقط الأخطاء الشائعة قبل الإرسال: الحقول الإلزامية، الرقم الضريبي، التواريخ، حسابات الضريبة والإجماليات، ICV و PIH، بصمة الفاتورة ورمز QR. القبول النهائي تقرره البوابة، والفاحص لا يتحقق من صحة التوقيع الرقمي ولا من الشهادة.</p></details>
+<details><summary>ما الفرق بين الفاتورة المبسطة والقياسية في الفحص؟</summary><p>الفاتورة المبسطة (name يبدأ بـ 02) تُرسل للإبلاغ Reporting خلال 24 ساعة وتحتاج QR وتوقيعاً. الفاتورة القياسية (name يبدأ بـ 01) تُرسل للاعتماد Clearance وتحتاج بيانات العميل كاملة. الفاحص يطبّق قواعد كل نوع.</p></details>
+<details><summary>كيف يتحقق الفاحص من بصمة الفاتورة؟</summary><p>يحذف ext:UBLExtensions و cac:Signature ومرجع QR، ثم يحوّل الباقي إلى الصيغة القياسية C14N 1.1 ويحسب SHA-256 بصيغة base64، ويقارنها بـ DigestValue المخزّنة في التوقيع وبالوسم 6 في QR. جُرّبت الطريقة على عينات الهيئة الرسمية في حزمة SDK وطابقت.</p></details>
+<details><summary>لماذا يظهر خطأ بصمة بعد أن غيّرت مسافة واحدة في الملف؟</summary><p>لأن البصمة تُحسب على النص الدقيق للملف. أي تعديل بعد التوقيع، حتى مسافة أو إعادة تنسيق، يغيّر البصمة. أرسل الملف المخزّن كما وُقّع ولا تعد تنسيقه.</p></details>
+<details><summary>ماذا لو كانت فاتورتي غير موقعة بعد؟</summary><p>يفحص الفاحص كل شيء ما عدا البصمة والتوقيع، ويخبرك بذلك. وقّع الفاتورة ثم افحصها مرة أخرى للتحقق من البصمة و QR.</p></details>
+<section class="next" id="next">
+<h2>الخطوة التالية: لا تكتشف الأخطاء بعد الرفض</h2>
+<p>الفاحص يخبرك بما فسد. الحل الدائم أن لا تُرسل فاتورة معيبة أصلاً.</p>
+<div class="opts">
+<div class="opt"><h3>حزمة laravel-fatoora</h3><p>حزمة Laravel للفوترة الإلكترونية المرحلة الثانية: فحص مسبق للفاتورة قبل استهلاك العداد، تفسير أخطاء البوابة بالعربي، إعادة إرسال آمنة، وتجديد الشهادة. مختبرة على بيئة sandbox الحقيقية. <strong>$149</strong></p><a class="btn" href="https://mohamedharoun.gumroad.com/l/laravel-fatoora" rel="noopener">شوف الحزمة</a></div>
+<div class="opt"><h3>تركيب وتشغيل جاهز: 2,000 ريال</h3><p>نركّب الحزمة على مشروعك، ونربطها ببيئة ZATCA، ونجرّبها على فواتير حقيقية من نظامك، ونسلّمها شغالة. سعر ثابت 2,000 ريال سعودي.</p><a class="btn" href="mailto:mohamedharoun230@gmail.com?subject=%5BZATCA%20onboarding%5D%20SAR%202%2C000%20setup%20request" rel="noopener">اطلب التركيب</a></div>
+</div></section>
+</div>
+</main>
+<footer><div class="wrap"><p>أداة مجانية من فاتورة فلو. الفحص يتم بالكامل داخل متصفحك ولا يُرسل أي ملف إلى خادم. هذه الأداة فحص مسبق ولا تغني عن بوابة فاتورة الرسمية: لا تتحقق من صحة التوقيع الرقمي ولا من الشهادة، ولا تصدر قرار القبول النهائي.</p><p class="en" lang="en">Not affiliated with ZATCA. Rules follow the published BR-KSA / EN 16931 validation rules and ZATCA SDK samples; the Authority's gateway has the final say.</p></div></footer>
+<script>window.__BASE="https://mohamed-haroun.github.io/zatca-invoice-checker/";window.__CODES={"BR-KSA-40":"br-ksa-40","BR-KSA-44":"br-ksa-44","BR-KSA-39":"br-ksa-39","BR-KSA-04":"br-ksa-04","BR-KSA-17":"br-ksa-17","BR-KSA-56":"br-ksa-56","BR-KSA-69":"br-ksa-69","BR-CO-16":"br-co-16","BR-CO-15":"br-co-15","BR-CO-17":"br-co-17","BR-CO-10":"br-co-10","BR-KSA-03":"br-ksa-03","BR-KSA-33":"br-ksa-33","BR-KSA-34":"br-ksa-34","BR-KSA-61":"br-ksa-61","BR-KSA-26":"br-ksa-26","BR-KSA-27":"br-ksa-27","BR-KSA-05":"br-ksa-05","BR-KSA-06":"br-ksa-06","BR-KSA-08":"br-ksa-08","BR-KSA-09":"br-ksa-09","BR-KSA-37":"br-ksa-37","BR-KSA-66":"br-ksa-66","BR-KSA-15":"br-ksa-15","BR-KSA-84":"br-ksa-84","BR-S-05":"br-s-05","BR-KSA-70":"br-ksa-70","BR-CUSTOM-VALIDATION-01":"br-custom-validation-01","BR-KSA-52":"br-ksa-52","BR-KSA-53":"br-ksa-53","BR-KSA-EN16931-02":"br-ksa-en16931-02","QRCODE_INVALID":"qrcode-invalid","invoiceTotal_QRCODE_INVALID":"invoicetotal-qrcode-invalid","INVOICEHASH_QRCODE_INVALID":"invoicehash-qrcode-invalid","HASH-MISMATCH":"hash-mismatch","XSD_ZATCA_INVALID":"xsd-zatca-invalid","BR-KSA-F-06-C23":"br-ksa-f-06-c23","BR-KSA-F-06-C25":"br-ksa-f-06-c25"};</script>
+<script src="https://mohamed-haroun.github.io/zatca-invoice-checker/zatca-core.js"></script>
+<script src="https://mohamed-haroun.github.io/zatca-invoice-checker/app.js"></script>
+</body></html>

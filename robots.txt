@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://mohamed-haroun.github.io/zatca-invoice-checker/sitemap.xml
